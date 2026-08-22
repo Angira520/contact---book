@@ -4,10 +4,10 @@ import './App.css';
 
 function App() {
 
-    // Store all contacts
+    
     const [contacts, setContacts] = useState([]);
 
-    // Store form input values
+    
     const [form, setForm] = useState({
         name: '',
         phone: '',
@@ -15,11 +15,11 @@ function App() {
         address: ''
     });
 
-    // Store ID when editing a contact
+    
     const [editId, setEditId] = useState(null);
 
 
-    // GET all contacts
+    
     const getContacts = async () => {
         try {
             const response = await axios.get(
@@ -34,13 +34,13 @@ function App() {
     };
 
 
-    // Fetch contacts when page loads
+    
     useEffect(() => {
         getContacts();
     }, []);
 
 
-    // Handle form input changes
+  
     const handleChange = (e) => {
         setForm({
             ...form,
@@ -49,13 +49,13 @@ function App() {
     };
 
 
-    // Create or update contact
+   
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
 
-            // UPDATE CONTACT
+            
             if (editId) {
 
                 const response = await axios.put(
@@ -75,7 +75,7 @@ function App() {
 
             }
 
-            // CREATE CONTACT
+           
             else {
 
                 const response = await axios.post(
@@ -90,7 +90,7 @@ function App() {
             }
 
 
-            // Clear form
+            
             setForm({
                 name: '',
                 phone: '',
@@ -104,7 +104,7 @@ function App() {
     };
 
 
-    // Delete contact
+    
     const handleDelete = async (id) => {
 
         try {
@@ -125,7 +125,7 @@ function App() {
     };
 
 
-    // Edit contact
+   
     const handleEdit = (contact) => {
 
         setForm({
@@ -226,5 +226,5 @@ function App() {
         </div>
     );
 }
-
+console.log("hello world")
 export default App;
